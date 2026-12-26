@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './styles/ColorBox.css'
+import './../styles/ColorBox.css'
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 
 export function ColorBox({ color, name }) {
