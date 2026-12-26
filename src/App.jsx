@@ -4,8 +4,7 @@ import { generatePalette } from './ColorHelpers';
 
 export default function App() {
 
-    console.log(generatePalette(SeedPalettes[4]))
     return (
-        <Palette {...SeedPalettes[5]}/>
+        <Palette palette={generatePalette(SeedPalettes[4])}/>
     );
 }
