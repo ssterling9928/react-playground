@@ -19,14 +19,16 @@ function generatePalette(starterPalette) {
     for (let color of starterPalette.colors) {
 
         let scale = generateScale(color.color, 10).reverse();
+        
 
         for(let i in scale) {
+            const [r, g, b] = chroma(scale[i]).rgb();
             newPalette.colors[levels[i]].push({
                 name: `${color.name} ${levels[i]}`,
                 id: color.name.toLowerCase().replace(/ /g, "-"),
                 hex: scale[i],
-                rgb: chroma(scale[i]).css(),
-                rgba: chroma(scale[i]).css().replace("rgba", "rgba").replace(")", " 1.0)")
+                rgb: `rgb(${r}, ${g}, ${b})`,
+                rgba: `rgba(${r}, ${g}, ${b}, 1)`
             });
         }
     }
