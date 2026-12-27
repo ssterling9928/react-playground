@@ -1,8 +1,10 @@
 import Palette from './components/Palette';
 import SeedPalettes from './SeedPalettes';
-import { generatePalette } from './ColorHelpers';
+import PaletteList from './components/PaletteList';
 import NavBar from './components/NavBar';
 import { useState } from 'react';
+import { BrowserRouter } from 'react-router-dom';
+import { Route, Routes } from 'react-router';
 import { colors } from '@mui/material';
 import './styles/App.css';
 
@@ -12,9 +14,12 @@ export default function App() {
     const [format, setFormat] = useState("hex");
 
     return (
-        <div class="app-container">
-            <NavBar level={level} setLevel={setLevel} format={format} onSetFormat={setFormat}/>
-            <Palette palette={generatePalette(SeedPalettes[1])} level={level} format={format}/>
-        </div>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
+            <NavBar level={level} setLevel={setLevel} format={format} onSetFormat={setFormat} />
+            <Routes>
+                <Route path="/" element={<PaletteList palettes={SeedPalettes} />} />
+                <Route path="/palette/:id" element={<Palette palettes={SeedPalettes} level={level} format={format} />} />
+            </Routes>        
+        </BrowserRouter>
     );
 }

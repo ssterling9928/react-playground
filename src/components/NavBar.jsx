@@ -26,7 +26,7 @@ export default function NavBar({ level, setLevel, format, onSetFormat }) {
     return (
         <nav className="navbar">
             <div className="logo">
-                <a href="#">
+                <a href={import.meta.env.BASE_URL}>
                     <img src={wordLogo} alt="Logo" />
                 </a>
             </div>

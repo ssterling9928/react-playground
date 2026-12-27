@@ -1,8 +1,17 @@
 import React, { useState } from "react";
+import { useParams } from "react-router";
+import { generatePalette } from './../ColorHelpers';
 import ColorBox from "./ColorBox";
 import './../styles/Palette.css';
 
-export default function Palette({ palette, level, format }) {
+export default function Palette({ palettes, level, format }) {
+
+    const { id } = useParams();
+
+    const seed = palettes.find(p => p.id === id);
+    if (!seed) return <h1>Palette not found</h1>;
+
+    const palette = generatePalette(seed);
 
     const colorBoxes = palette.colors[level].map(color => (
         <ColorBox key={color.id} color={color[format]} name={color.name} />
