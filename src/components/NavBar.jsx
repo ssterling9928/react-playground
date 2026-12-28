@@ -8,10 +8,12 @@ import CloseIcon from '@mui/icons-material/Close';
 import '@rc-component/slider/assets/index.css';
 import wordLogo from './../assets/logo-wordmark.png'
 import './../styles/NavBar.css';
+import { useMatch } from 'react-router';
 
 
 export default function NavBar({ level, setLevel, format, onSetFormat }) {
 
+    const isPalettePage = useMatch('/palette/:id');
     const [ openSnackbar, setOpenSnackbar ] = useState(false);
 
     function closeSnackbar() {
@@ -30,7 +32,8 @@ export default function NavBar({ level, setLevel, format, onSetFormat }) {
                     <img src={wordLogo} alt="Logo" />
                 </a>
             </div>
-            <div className="slider-container">
+            {isPalettePage && (
+                <div className="slider-container">
                 <span>Level: {level}</span>
                 <div className="slider">
                     <Slider
@@ -42,6 +45,7 @@ export default function NavBar({ level, setLevel, format, onSetFormat }) {
                     />
                 </div>
             </div>
+            )}
             <div className="select-container">
                 <Select value={format} onChange={handleFormatChange}>
                     <MenuItem value="hex">HEX - #ffffff</MenuItem>
