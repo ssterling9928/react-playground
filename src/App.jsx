@@ -2,6 +2,7 @@ import Palette from './components/Palette';
 import SeedPalettes from './SeedPalettes';
 import PaletteList from './components/PaletteList';
 import NavBar from './components/NavBar';
+import ColorBox from './components/ColorBox';
 import { useState } from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import { Route, Routes } from 'react-router';
@@ -19,6 +20,7 @@ export default function App() {
             <Routes>
                 <Route path="/" element={<PaletteList palettes={SeedPalettes} />} />
                 <Route path="/palette/:id" element={<Palette palettes={SeedPalettes} level={level} format={format} />} />
+                <Route path="/palette/:paletteId/:colorId" element={<ColorBox color={colors[500]} name="example" />} />
             </Routes>        
         </BrowserRouter>
     );

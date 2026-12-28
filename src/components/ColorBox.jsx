@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './../styles/ColorBox.css'
+import { Link } from 'react-router';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 
 export function ColorBox({ color, name }) {
@@ -28,7 +29,7 @@ export function ColorBox({ color, name }) {
                     </div>
                     <button className="copy-button">Copy</button>
                 </div>
-                <span className="see-more">More</span>
+                <span><Link to={`/color/${name}`} className="see-more" onClick={(e) => e.stopPropagation()}>More</Link></span>
             </div>
         </CopyToClipboard>
     );
