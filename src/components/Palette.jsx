@@ -14,7 +14,7 @@ export default function Palette({ palettes, level, format }) {
     const palette = generatePalette(seed);
 
     const colorBoxes = palette.colors[level].map(color => (
-        <ColorBox key={color.id} color={color[format]} name={color.name} />
+        <ColorBox key={color.id} color={color[format]} name={color.name} paletteId={id} colorId={color.id} />
     ));
 
     return (

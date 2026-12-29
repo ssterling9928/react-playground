@@ -3,9 +3,9 @@ import './../styles/ColorBox.css'
 import { Link } from 'react-router';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 
-export function ColorBox({ color, name }) {
+export function ColorBox({ color, name, paletteId, colorId }) {
 
-    const [ copied, setCopied ] = useState(false);
+    const [copied, setCopied] = useState(false);
     const backgroundColor = { backgroundColor: color };
 
     function changeCopyState() {
@@ -29,7 +29,12 @@ export function ColorBox({ color, name }) {
                     </div>
                     <button className="copy-button">Copy</button>
                 </div>
-                <span><Link to={`/color/${name}`} className="see-more" onClick={(e) => e.stopPropagation()}>More</Link></span>
+                {colorId && (
+                    <span><Link to={`/palette/${paletteId}/${colorId}`}
+                        className="see-more"
+                        onClick={(e) => e.stopPropagation()}>More</Link>
+                    </span>
+                )}
             </div>
         </CopyToClipboard>
     );
